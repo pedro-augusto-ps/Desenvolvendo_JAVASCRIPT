@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array</title>
+    <style>
+
+        :root {
+            --bege: #E5CFB2;
+            --bege-claro: #ffeed7;
+            --rosa: #E07E8B;
+            --rosa-forte: #be4b5a;
+            --rosa-fraco: #fcbbc4;
+            --marrom: #753428;
+            --marrom-claro: #9b4b3d;
+        }
+
+        * {
+            padding: 0px;
+            margin: 0px;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex; /*Para organizarmos e cabar tudo corretamente*/
+            flex-direction: column;
+            background-color: white;
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+        }
+
+        header, footer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 30px;
+            background-color: var(--marrom);
+            color: var(--bege);
+            padding: 10px;
+        }
+        
+        header {
+            height: 40px;
+            text-transform: uppercase;
+        }
+
+
+        main {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 5px 1fr 5px;
+            background-color: var(--bege);
+            padding: 5px 0px;
+        }
+
+        section {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: var(--bege-claro);
+            grid-column: 2;
+            border: 1px solid var(--rosa);
+            border-radius: 8px;
+        }
+
+        .cartao {
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            flex-direction: column;
+            max-width: 300px;
+            width: 100%;
+            max-height: 500px;
+            height: 100%;
+            background-color: var(--marrom);
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        #container-num, #container-select {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            padding: 10px;
+            text-align: center;
+            background-color: var(--bege);
+            border: 3px solid var(--rosa);
+            border-radius: 8px;
+        }
+
+        #container-num label {
+            width: 100%;
+            font-size: 1.1em;
+            padding: 5px;
+            color: var(--marrom);
+        }
+
+        #container-num input[type="number"] {
+            width: 100%;
+            height: 40px;
+            padding: 5px;
+            background-color: var(--marrom);
+            color: var(--bege);
+            border: none;
+            margin-bottom: 10px;
+
+        }
+        #container-num input[type="number"]::-webkit-input-placeholder {
+            -webkit-appearance: none;
+        }
+
+        #container-num input[type="button"] {
+            background-color: var(--bege);
+        }
+
+        #container-select select{
+            width: 250px;
+            background-color: var(--bege);
+            border: none;
+            scrollbar-color: var(--marrom) var(--marrom-claro); /*Define a cor da barra*/
+            outline: none; /*Parte escura da caixa*/
+            
+        }
+
+        input[type="button"] {
+            width: 100%;
+            height: 30px;
+            font-size: 1.2em;
+            font-weight: bolder;
+            text-transform: uppercase;
+            transition: transform 0.3s ease, color 0.3s ease;
+            background-color: var(--marrom-claro);
+            color: var(--rosa);
+            border: 1px solid var(--rosa);
+            border-radius: 5px;
+        }
+
+        input[type="button"]:hover { /*Hover geral*/
+            transform: scale(1.1);
+            color: var(--rosa-fraco);
+        }
+
+        #container-num input[type="button"]:hover { /*Para o botão de cima, a cor é escura*/
+            transform: scale(1.1);
+            color: var(--rosa-forte);
+        }
+
+
+    </style>
+</head>
+<body>
+    <header>
+            <h1>Arrays</h1>
+    </header>
+
+    <main>
+        <section>
+            <div class="cartao">
+
+                <div id="container-num">
+                    <label for="idnum">Insira um número de 1 a 100: </label>
+                    <input type="number" name="num" id="idnum">
+                    <input type="button" value="Adicionar" onclick="AdicionarNum()">
+                </div>
+
+                <div id="container-select">
+                    <select name="select" id="idselect" size="10"></select>
+                </div>
+
+                <input type="button" value="Verificar" onclick="VerArray()">
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy;Pedro Augusto</p>
+    </footer>
+
+    <script>
+        const input_num = Number(document.getElementById("idnum").value);
+        const caixa_select = document.getElementById("idselect");
+
+        function AdicionarNum() {
+            let item = document.createElement("option")
+        }
+
+        function VerArray() {
+
+        }
+
+    </script>
+</body>
+</html>

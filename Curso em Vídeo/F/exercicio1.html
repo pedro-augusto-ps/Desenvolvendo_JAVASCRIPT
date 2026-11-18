@@ -107,9 +107,6 @@
             margin-bottom: 10px;
 
         }
-        #container-num input[type="number"]::-webkit-input-placeholder {
-            -webkit-appearance: none;
-        }
 
         #container-num input[type="button"] {
             background-color: var(--bege);
@@ -179,15 +176,25 @@
     </footer>
 
     <script>
-        const input_num = Number(document.getElementById("idnum").value);
         const caixa_select = document.getElementById("idselect");
+        const vetor = [];
+        caixa_select.innerHTML = '';
 
         function AdicionarNum() {
-            let item = document.createElement("option")
+            const input_num = Number(document.getElementById("idnum").value);
+            vetor.push(input_num);
         }
 
         function VerArray() {
+            let soma = 0
+            for (let contador = 0; contador < vetor.length; contador++) {
+                soma += vetor[contador];
+            }
 
+            let item = document.createElement("option");
+            item.text = `VETOR: ${vetor}`;
+            caixa_select.appendChild(item);
+            item.text = `MÉDIA: ${(soma / vetor.length)}`;
         }
 
     </script>

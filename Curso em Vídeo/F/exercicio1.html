@@ -62,8 +62,20 @@
             grid-column: 2;
             border: 1px solid var(--rosa);
             border-radius: 8px;
+            gap: 20px;
         }
 
+        #res p {
+            text-align: center;
+            color: var(--bege-claro);
+        }
+
+        strong {
+            text-transform: uppercase;
+            text-align: center;
+            font-weight: bolder;
+            font-size: 1.1em;
+        }
         .cartao {
             display: flex;
             justify-content: space-evenly;
@@ -168,7 +180,15 @@
 
                 <input type="button" value="Verificar" onclick="VerArray()">
             </div>
+
+            <div class="cartao" id="res">
+
+            </div>
+
         </section>
+
+
+
     </main>
 
     <footer>
@@ -176,27 +196,81 @@
     </footer>
 
     <script>
-        const caixa_select = document.getElementById("idselect");
-        const vetor = [];
-        caixa_select.innerHTML = '';
+        const caixa_select = document.getElementById("idselect")
+        let vetor = []
+        let res = document.getElementById("res")
+
+        function VerificarNum(n) { //Recebe um n quando é chamado por adicionarNum
+            if (n >= 0 ) {
+                return true
+            }
+            else {
+                return false
+            }
+        }
+
+        function InLista(n, vetor) {
+            if (vetor.indexOf(n) != -1) {
+                return true;
+            }
+            else {
+                return false
+            }
+        }
 
         function AdicionarNum() {
-            const input_num = Number(document.getElementById("idnum").value);
-            vetor.push(input_num);
+            const num = Number(document.getElementById("idnum").value)
+
+            if (VerificarNum(num) == true && !InLista(num, vetor) == true) {
+                vetor.push(num);
+                let item = document.createElement("option");
+                item.text = `Número ${num}`;
+                caixa_select.appendChild(item);
+                res.innerHTML = ''
+            }
+            else {
+                window.alert("Número inválido ou já inserido.")
+            }
+
+
         }
 
         function VerArray() {
-            let soma = 0
-            for (let contador = 0; contador < vetor.length; contador++) {
-                soma += vetor[contador];
+
+            if (vetor.length == 0) {
+                window.alert("Insira valores.");
+                return;
             }
 
-            let item = document.createElement("option");
-            item.text = `VETOR: ${vetor}`;
-            caixa_select.appendChild(item);
-            item.text = `MÉDIA: ${(soma / vetor.length)}`;
-        }
+            else {
+                const total = vetor.length;
+                let soma = 0
+                let maior = vetor[0]
+                let menor = vetor[0]
 
+                for (let i=0; i < total; i++) {
+                    
+                    if (vetor[i] > maior) {
+                        maior = vetor[i];
+                    }
+
+                    if (vetor[i] < menor) {
+                        menor = vetor[i];
+                    }
+                }
+                for (let i in vetor) {
+                    soma += vetor[i]
+                }
+                
+
+                res.innerHTML = '' //Zerar
+                res.innerHTML += `<p>O total de números inseridos é: <strong>${total}</strong></p>`
+                res.innerHTML += `<p>O maior número inserido é: <strong>${maior}</strong></p>`
+                res.innerHTML += `<p>O menor número inserido é: <strong>${menor}</strong></p>`
+                res.innerHTML += `<p>A soma dos valores é: <strong>${soma}</strong></p>`
+                res.innerHTML += `<p>A média dos valores é: <strong>${soma / total}</strong></p>`
+            }
+        }
     </script>
 </body>
 </html>

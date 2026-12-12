@@ -120,4 +120,73 @@ main {
 
 .container-3 {
     background-color: #E5E7EB;
+    font-size: 36px;
+    color: #1F2937;
+    font-weight: 300;
+    font-style: italic;
+}
+
+#hero-three {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 150px;
+}
+
+#autor {
+    font-weight: bold;
+    align-self: flex-end;
+}
+
+.container-4 {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: white;
+}
+
+#hero-four {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    gap: 20px;
+    background-color: #3882F6;
+    border-radius: 8px;
+    width: 80vw;
+    height: 100px;
+    text-align: justify;
+}
+
+#text {
+    justify-self: flex-start;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: start;
+
+}   
+
+text h3 {
+    font-weight: bold;
+}
+
+#button {
+    border: 1px solid white;
+    border-radius: 8px;
+    color: white;
+    padding: 10px;
+}
+
+footer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    color: white;
+    height: 55px;
+    background-color: #1F2937;
 }

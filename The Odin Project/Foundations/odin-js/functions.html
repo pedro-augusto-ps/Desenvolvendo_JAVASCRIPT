@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+     
+</body>
+
+<script>
+
+    function maiu(text) {
+        text = text.toLowerCase()
+        capitalize = text.at(0).toUpperCase()
+        newtext = text.replace(text.at(0), capitalize)
+        return newtext
+    }
+    window.alert(maiu("TESTANDO"))
+
+    function lastLetter(texto) { //Feito
+        return texto.at(-1)
+    }
+    window.alert(lastLetter("ola"))
+    
+</script>
+</html>

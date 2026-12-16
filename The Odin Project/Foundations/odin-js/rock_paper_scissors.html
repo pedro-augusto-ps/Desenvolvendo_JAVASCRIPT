@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+
+<script>
+    let humanScore = 0
+    let computerScore = 0
+
+    function getRandomValue() {
+        return Math.floor(Math.random() * 3)
+    }
+
+    function getComputerChoice() {
+        let value = getRandomValue()
+        if (value == 0) {
+            return "rock"
+        }
+        else if (value == 1) {
+            return "paper"
+        }
+        else {
+            return "scissor"
+        }
+    }
+
+    function getHumanChoice() {
+        return window.prompt()
+    }
+
+    function playRound(humanChoice, computerChoice) {
+
+        
+        if (humanChoice == "rock" && computerChoice != "paper") {
+            humanScore += 1
+            return "Winner: Human"
+        }
+        else {
+            computerScore += 1
+            return "Winner: Computer"
+        }
+
+        if (humanChoice == "paper" && computerChoice != "scissor") {
+            humanScore += 1
+            return "Winner: Human"
+        }
+        else {
+            computerScore += 1
+            return "Winner: Computer"
+        }
+
+        if (humanChoice == "scissor" && computerChoice != "rock") {
+            humanScore += 1
+            return "Winner: Human"
+        }
+        else {
+            computerScore += 1
+            return "Winner: Computer"
+        }
+    }
+
+    function playGame() {
+        const humanChoice = getHumanChoice().toLowerCase
+        const computerChoice = getComputerChoice()
+        let i = 0
+        while (i < 5) {
+            playRound(humanChoice, computerChoice)
+        }
+    }
+    
+playRound(humanChoice, computerChoice)
+console.log(humanScore)
+console.log(computerScore)
+console.log(playRound(humanChoice, computerChoice))
+
+</script>
+</html>

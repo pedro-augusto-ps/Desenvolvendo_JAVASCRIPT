@@ -12,7 +12,7 @@
 <script>
     let humanScore = 0
     let computerScore = 0
-
+    let drawScore = 0
     function getRandomValue() {
         return Math.floor(Math.random() * 3)
     }
@@ -34,50 +34,45 @@
         return window.prompt()
     }
 
-    function playRound(humanChoice, computerChoice) {
+    function playRound() {
+        let humanChoice = getHumanChoice().toLowerCase()
+        let computerChoice = getComputerChoice()
+        console.log(`humano ponto: ${humanScore} escolheu: ${humanChoice}`)
+        console.log(`robo: ${computerScore} escolheu: ${computerChoice}`)
 
+        if (humanChoice == computerChoice) {
+            drawScore  += 1
+            return
+        }
         
-        if (humanChoice == "rock" && computerChoice != "paper") {
-            humanScore += 1
-            return "Winner: Human"
+        if (humanChoice == "rock" && computerChoice == "paper" || humanChoice == "paper" && computerChoice == "scissor" || humanChoice == "scissor" &&computerChoice == "rock") {
+            computerScore += 1
         }
         else {
-            computerScore += 1
-            return "Winner: Computer"
-        }
-
-        if (humanChoice == "paper" && computerChoice != "scissor") {
             humanScore += 1
-            return "Winner: Human"
-        }
-        else {
-            computerScore += 1
-            return "Winner: Computer"
-        }
-
-        if (humanChoice == "scissor" && computerChoice != "rock") {
-            humanScore += 1
-            return "Winner: Human"
-        }
-        else {
-            computerScore += 1
-            return "Winner: Computer"
         }
     }
-
     function playGame() {
-        const humanChoice = getHumanChoice().toLowerCase
-        const computerChoice = getComputerChoice()
-        let i = 0
-        while (i < 5) {
-            playRound(humanChoice, computerChoice)
+        for (let i = 0; i<5; i++) {
+            playRound()
+        }
+        seeWinner(humanScore, computerScore)
+    }
+
+    function seeWinner(humanScore, computerScore) {
+
+        console.log(`Player score: ${humanScore}`)
+        console.log(`Computer score: ${computerScore}`)
+        console.log(`Drawns: ${drawScore}`)
+        if (humanScore > computerScore) {
+            console.log(`WINNER PLAYER: ${humanScore}`)
+        }
+        else {
+            console.log(`WINNER COMPUTER: ${computerScore}`)
         }
     }
-    
-playRound(humanChoice, computerChoice)
-console.log(humanScore)
-console.log(computerScore)
-console.log(playRound(humanChoice, computerChoice))
+
+    playGame()
 
 </script>
 </html>

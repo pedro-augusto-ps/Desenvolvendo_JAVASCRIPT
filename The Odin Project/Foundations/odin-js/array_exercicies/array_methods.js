@@ -45,3 +45,19 @@ const arr = [1, 2, 3, 4, 5]
 const a = 5
 const b = 1
 filterRange(arr, a, b)
+
+//
+
+let arr4 = [3, 5, 10, 1, 20, -10]
+let sortedArr4 = arr4.sort()
+console.log(sortedArr4.reverse())
+
+function copySorted(arr) {
+  return arr.slice().sort();
+}
+
+let arr5 = [3, 5, 10, 1, 20, -10];
+let arrSorted = copySorted(arr5);
+
+console.log(arrSorted);
+console.log(arr5);
